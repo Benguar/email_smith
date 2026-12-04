@@ -152,11 +152,6 @@ send = async () => {
     const BodyDiv = document.getElementById("body-content")
     const WindowBody = document.querySelector('.window-body')
     const submitBtn = document.getElementById('prompt-submit')
-    ToDiv.innerHTML = ''
-    FromDiv.innerHTML = ''
-    SubjectDiv.innerHTML = ''
-    BodyDiv.innerHTML = ''
-    WindowBody.style.visibility = 'hidden'
     payload ={
      "decision": "yes",
      "thread_id": "1",
@@ -165,6 +160,11 @@ send = async () => {
       "body": BodyDiv.innerHTML,
       "email": email
     }
+    ToDiv.innerHTML = ''
+    FromDiv.innerHTML = ''
+    SubjectDiv.innerHTML = ''
+    BodyDiv.innerHTML = ''
+    WindowBody.style.visibility = 'hidden'
     console.log(payload)
     const request = await fetch(
        'http://127.0.0.1:8000/resume',
