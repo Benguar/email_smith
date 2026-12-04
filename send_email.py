@@ -84,6 +84,8 @@ def send_email_to_user(recipient_email: str , subject: str , body: str, config: 
             if auth_code != 235:
                 raise Exception(f"OAuth2 Auth Failed! Code: {auth_code}. Reason: {auth_response}")
             print(f'sending')
+            print(decision.get("recipient_email"))
+            print(decision)
             server.sendmail(sender_email, decision.get("recipient_email"), message.as_string())
             print(f'success')
             
